@@ -211,6 +211,7 @@ You don't have to use the defaults:
 | `github_token`        |    ✅    | —         | Token with read access to the GitHub GraphQL API. See Quick Start above.                |
 | `commit_cap`          |    ❌    | `20`      | Commit count at which star size/opacity growth is capped.                               |
 | `twinkle_min_commits` |    ❌    | `10`      | Minimum commits in a day required for that day's star to twinkle and pulse.             |
+| `theme_preset`        |    ❌    | `classic` | Gradient palette for both themes. Choose `classic`, `sunset`, `aurora`, or `mono`.         |
 | `recent_color_dark`   |    ❌    | `#ffcf5c` | Hex color for the most-recent end of the gradient, dark theme.                          |
 | `old_color_dark`      |    ❌    | `#7c6fe0` | Hex color for the oldest end of the gradient, dark theme.                               |
 | `recent_color_light`  |    ❌    | `#c9820a` | Hex color for the most-recent end of the gradient, light theme.                         |
@@ -220,6 +221,27 @@ You don't have to use the defaults:
 
 **Outputs:** `dark_svg_path` and `light_svg_path` — absolute paths to the
 two generated files, for later steps in your workflow to reference.
+
+### Color presets
+
+The four color defaults above are the `classic` palette. Set `theme_preset`
+to change both gradients at once. Each valid hex input overrides just its
+own end of the gradient. An unknown preset falls back to `classic`.
+
+| Preset | Dark (old → recent) | Light (old → recent) |
+| --- | --- | --- |
+| `classic` | `#7c6fe0` → `#ffcf5c` | `#463c94` → `#c9820a` |
+| `sunset` | `#e564a5` → `#ffb454` | `#9d174d` → `#c2410c` |
+| `aurora` | `#818cf8` → `#5eead4` | `#4338ca` → `#047857` |
+| `mono` | `#71717a` → `#f4f4f5` | `#71717a` → `#18181b` |
+
+For example, add these inputs under `with:` to keep three aurora colors
+and make the most recent stars white in dark mode.
+
+```yaml
+theme_preset: aurora
+recent_color_dark: "#ffffff"
+```
 
 ### Layouts
 

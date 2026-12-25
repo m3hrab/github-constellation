@@ -20,22 +20,26 @@ inputs:
     description: "Minimum commits in a single day required for that day's star to twinkle and pulse."
     required: false
     default: "10"
+  theme_preset:
+    description: "Gradient palette for both themes. Choose classic, sunset, aurora, or mono. Individual colors override the palette."
+    required: false
+    default: "classic"
   recent_color_dark:
     description: "Hex color for the most recent end of the recency gradient (dark theme)."
     required: false
-    default: "#ffcf5c"
+    default: ""
   old_color_dark:
     description: "Hex color for the oldest end of the recency gradient (dark theme)."
     required: false
-    default: "#7c6fe0"
+    default: ""
   recent_color_light:
     description: "Hex color for the most recent end of the recency gradient (light theme)."
     required: false
-    default: "#c9820a"
+    default: ""
   old_color_light:
     description: "Hex color for the oldest end of the recency gradient (light theme)."
     required: false
-    default: "#463c94"
+    default: ""
   output_dir:
     description: "Directory (relative to the workspace, or absolute) that the generated SVGs are written to."
     required: false
@@ -69,6 +73,7 @@ runs:
         GITHUB_TOKEN: ${{ inputs.github_token }}
         COMMIT_CAP: ${{ inputs.commit_cap }}
         TWINKLE_MIN_COMMITS: ${{ inputs.twinkle_min_commits }}
+        THEME_PRESET: ${{ inputs.theme_preset }}
         RECENT_COLOR_DARK: ${{ inputs.recent_color_dark }}
         OLD_COLOR_DARK: ${{ inputs.old_color_dark }}
         RECENT_COLOR_LIGHT: ${{ inputs.recent_color_light }}

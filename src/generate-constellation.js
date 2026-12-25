@@ -20,6 +20,7 @@
  * Optional env vars (all have sane defaults, see DEFAULTS below):
  *   COMMIT_CAP            int    cap used for star size/opacity scaling
  *   TWINKLE_MIN_COMMITS   int    commits/day required to twinkle+pulse
+ *   THEME_PRESET          str    classic, sunset, aurora, or mono (hex inputs override)
  *   RECENT_COLOR_DARK     hex    "recent" end of the gradient, dark theme
  *   OLD_COLOR_DARK        hex    "old" end of the gradient, dark theme
  *   RECENT_COLOR_LIGHT    hex    "recent" end of the gradient, light theme
@@ -48,12 +49,36 @@ const https = require("https");
 const DEFAULTS = {
   COMMIT_CAP: 20,
   TWINKLE_MIN_COMMITS: 10,
-  RECENT_COLOR_DARK: "#ffcf5c",
-  OLD_COLOR_DARK: "#7c6fe0",
-  RECENT_COLOR_LIGHT: "#c9820a",
-  OLD_COLOR_LIGHT: "#463c94",
+  THEME_PRESET: "classic",
   OUTPUT_DIR: "dist",
   LAYOUT: "full",
+};
+
+const PRESETS = {
+  classic: {
+    RECENT_COLOR_DARK: "#ffcf5c",
+    OLD_COLOR_DARK: "#7c6fe0",
+    RECENT_COLOR_LIGHT: "#c9820a",
+    OLD_COLOR_LIGHT: "#463c94",
+  },
+  sunset: {
+    RECENT_COLOR_DARK: "#ffb454",
+    OLD_COLOR_DARK: "#e564a5",
+    RECENT_COLOR_LIGHT: "#c2410c",
+    OLD_COLOR_LIGHT: "#9d174d",
+  },
+  aurora: {
+    RECENT_COLOR_DARK: "#5eead4",
+    OLD_COLOR_DARK: "#818cf8",
+    RECENT_COLOR_LIGHT: "#047857",
+    OLD_COLOR_LIGHT: "#4338ca",
+  },
+  mono: {
+    RECENT_COLOR_DARK: "#f4f4f5",
+    OLD_COLOR_DARK: "#71717a",
+    RECENT_COLOR_LIGHT: "#18181b",
+    OLD_COLOR_LIGHT: "#71717a",
+  },
 };
 
 function envInt(name) {
@@ -71,12 +96,12 @@ function envInt(name) {
 
 function envHex(name) {
   const raw = process.env[name];
-  if (!raw) return DEFAULTS[name];
+  if (!raw) return palette[name];
   if (!/^#?[0-9a-fA-F]{6}$/.test(raw)) {
     console.warn(
-      `[github-constellation] ${name}="${raw}" is not a valid hex color, using default ${DEFAULTS[name]}`,
+      `[github-constellation] ${name}="${raw}" is not a valid hex color, using default ${palette[name]}`,
     );
-    return DEFAULTS[name];
+    return palette[name];
   }
   return raw.startsWith("#") ? raw : `#${raw}`;
 }
@@ -93,6 +118,15 @@ const COMMIT_CAP = envInt("COMMIT_CAP");
 const TWINKLE_MIN_COMMITS = envInt("TWINKLE_MIN_COMMITS");
 const OUTPUT_DIR = envStr("OUTPUT_DIR");
 const LAYOUT = envStr("LAYOUT") === "minimal" ? "minimal" : "full";
+
+let preset = envStr("THEME_PRESET").trim().toLowerCase();
+if (!Object.hasOwn(PRESETS, preset)) {
+  console.warn(
+    `[github-constellation] Unknown THEME_PRESET="${preset}", using ${DEFAULTS.THEME_PRESET}`,
+  );
+  preset = DEFAULTS.THEME_PRESET;
+}
+const palette = PRESETS[preset];
 
 const THEMES = {
   dark: {
